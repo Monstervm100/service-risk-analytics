@@ -1,0 +1,26 @@
+# Local-only (not published)
+1_original_inputs/
+PROJECT_SUMMARY.md
+
+# Python environments & caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/*.egg-info/
+
+# machine-specific / editor
+**/.claude/
+.vscode/
+.idea/
+
+# pyvis leftover viewer assets
+**/lib/
+
+# large regenerable model binaries
+**/*.joblib
+
+# strays not for publishing
+*.zip
+WEEK_PLAN.md

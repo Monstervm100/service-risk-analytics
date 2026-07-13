@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Risk Analytics - Risk Console</title>
+  <link rel="stylesheet" href="styles.css?v=sra1" />
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Service Risk Analytics</span>
+      <span class="tag">synthetic</span>
+    </div>
+    <div class="topbar-right">
+      <div class="model-chip" id="modelChip" title="Primary model and test AUC">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="modelName">model</span>
+        <span class="sep">/</span>
+        <span id="modelAuc">AUC</span>
+      </div>
+      <button class="btn-ghost" id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <!-- Error banner -->
+  <div class="banner" id="errorBanner" hidden>
+    <span id="errorText"></span>
+    <button class="btn-ghost" id="retryBtn" type="button">Retry</button>
+  </div>
+
+  <!-- KPI strip -->
+  <section class="kpis" id="kpis" aria-label="Summary metrics">
+    <div class="kpi" data-skel><span class="kpi-val" id="kpiServices">-</span><span class="kpi-label">Services</span></div>
+    <div class="kpi" data-skel><span class="kpi-val" id="kpiTeams">-</span><span class="kpi-label">Teams</span></div>
+    <div class="kpi" data-skel><span class="kpi-val" id="kpiReleases">-</span><span class="kpi-label">Releases</span></div>
+    <div class="kpi" data-skel><span class="kpi-val" id="kpiIncidents">-</span><span class="kpi-label">Incidents</span></div>
+    <div class="kpi kpi-alert" data-skel><span class="kpi-val" id="kpiHighRisk">-</span><span class="kpi-label">High-risk services</span></div>
+  </section>
+
+  <!-- Main: graph + side panel -->
+  <main class="main">
+    <section class="panel graph-panel">
+      <div class="panel-head">
+        <h2>Dependency graph</h2>
+        <div class="graph-controls">
+          <label class="ctl">
+            Blast hops
+            <input type="range" id="hopsRange" min="1" max="5" value="3" />
+            <output id="hopsOut">3</output>
+          </label>
+          <button class="btn-ghost" id="resetView" type="button">Reset view</button>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="graphCanvas"></canvas>
+        <div class="legend" aria-hidden="true">
+          <span class="legend-row"><i class="swatch s-low"></i>low risk</span>
+          <span class="legend-row"><i class="swatch s-mid"></i>elevated</span>
+          <span class="legend-row"><i class="swatch s-high"></i>high risk</span>
+          <span class="legend-row"><i class="ring"></i>node size = blast radius</span>
+        </div>
+        <div class="canvas-hint" id="canvasHint">Click a node to inspect a service. Drag to pan, scroll to zoom.</div>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+    </section>
+
+    <aside class="panel side-panel">
+      <div class="panel-head"><h2 id="sideTitle">Service inspector</h2></div>
+      <div class="side-body" id="sideBody">
+        <p class="empty">Select a service from the graph or the heatmap to see
+          its risk breakdown, releases, and blast radius.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Lower: heatmap + query runner -->
+  <section class="lower">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Risk heatmap</h2>
+        <span class="muted" id="heatmapCount"></span>
+      </div>
+      <div class="heatmap" id="heatmap" aria-label="Services ranked by risk"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Graph queries</h2>
+        <select id="querySelect" class="select"></select>
+      </div>
+      <div class="table-wrap" id="queryResult">
+        <p class="empty">Pick a query to run it against the live graph.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Service Risk Analytics - research project. All entities are synthetic.</span>
+  </footer>
+
+  <!-- Loading overlay -->
+  <div class="loading" id="loading"><div class="spinner" aria-hidden="true"></div><span>Loading risk model...</span></div>
+
+  <script src="app.js?v=sra1"></script>
+</body>
+</html>

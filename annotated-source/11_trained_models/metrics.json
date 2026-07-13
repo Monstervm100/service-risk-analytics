@@ -1,0 +1,32 @@
+{
+  "n_train": 330,
+  "n_test": 110,
+  "models": {
+    "RandomForest": {
+      "auc": 0.8347,
+      "f1": 0.642,
+      "precision": 0.5417,
+      "recall": 0.7879
+    },
+    "XGBoost": {
+      "auc": 0.7867,
+      "f1": 0.5429,
+      "precision": 0.5135,
+      "recall": 0.5758
+    }
+  },
+  "primary_model": "RandomForest",
+  "feature_columns": [
+    "fan_in",
+    "fan_out",
+    "betweenness",
+    "pagerank",
+    "blast_radius",
+    "criticality_num",
+    "lines_changed",
+    "defect_count",
+    "team_velocity",
+    "prior_releases",
+    "days_since_last_incident"
+  ]
+}

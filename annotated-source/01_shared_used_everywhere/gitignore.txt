@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data: never commit raw/real data; synthetic + processed are regenerable
+data/raw/
+data/synthetic/
+data/processed/
+
+# Model artifacts (large, regenerable)
+src/opencybergraph/ml/models/
+*.joblib
+
+# Generated graph viz
+*.graph.html
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

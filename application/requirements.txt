@@ -1,0 +1,39 @@
+# Service Risk Analytics — Python dependencies
+# Install with: pip install -r requirements.txt
+# (Use a virtualenv: python -m venv .venv && source .venv/bin/activate)
+
+# --- Phase 1: Synthetic data generation ---
+faker==26.0.0
+pandas==2.2.2
+numpy==1.26.4
+pydantic==2.7.4
+
+# --- Phase 2: Graph ---
+networkx==3.3
+neo4j==5.22.0              # optional, only needed if running against real Neo4j
+pyvis==0.3.2                # quick graph visualization (also used in dashboard)
+
+# --- Phase 3: Machine learning ---
+scikit-learn==1.5.1
+xgboost==2.1.0
+matplotlib==3.9.1
+seaborn==0.13.2
+joblib==1.4.2
+
+# --- Phase 3 (stretch): Graph Neural Networks ---
+# Uncomment once Random Forest / XGBoost baselines are working.
+# torch==2.3.1
+# torch-geometric==2.5.3
+
+# --- Phase 4: API + Dashboard ---
+fastapi==0.111.1
+uvicorn[standard]==0.30.3
+streamlit==1.37.0
+
+# --- Dev tooling ---
+httpx==0.27.0               # required by FastAPI's TestClient (tests/test_api.py)
+pytest==8.2.2
+pytest-cov==5.0.0
+ruff==0.5.4
+black==24.4.2
+ipykernel==6.29.5            # for notebooks/
