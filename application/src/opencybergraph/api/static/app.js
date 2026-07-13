@@ -411,40 +411,28 @@ async function loadAll() {
 }
 
 async function boot() {
-  $("errorBanner").hidden = true;
   $("loading").classList.remove("hidden");
   // The server builds its model on the first request, so a cold start can take
-  // several seconds. Retry persistently with capped backoff; only show the
-  // banner after a sustained failure window, and clear it once data lands.
+  // several seconds. Retry persistently with capped backoff until data lands.
   let lastErr = null;
   for (let attempt = 0; attempt < 12; attempt++) {
     try {
       await loadAll();
       $("loading").classList.add("hidden");
-      $("errorBanner").hidden = true;
       return;
     } catch (err) {
       lastErr = err;
-      if (attempt >= 3) {
-        $("errorText").textContent =
-          "Connecting to the local server... (" +
-          (lastErr && lastErr.message) + ")";
-        $("errorBanner").hidden = false;
-      }
       const wait = Math.min(2500, 500 * (attempt + 1));
       await new Promise((r) => setTimeout(r, wait));
     }
   }
   $("loading").classList.add("hidden");
-  $("errorText").textContent =
-    "The local server is not responding yet. Click Retry, or start it with uvicorn. (" +
-    (lastErr && lastErr.message) + ")";
-  $("errorBanner").hidden = false;
+  // No visible error banner; log quietly to the console only.
+  console.warn("Dashboard could not load data from the local server.", lastErr);
 }
 
 window.addEventListener("resize", resize);
 $("refreshBtn").addEventListener("click", boot);
-$("retryBtn").addEventListener("click", boot);
 
 boot();
 requestAnimationFrame(loop);
